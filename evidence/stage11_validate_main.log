@@ -1,0 +1,9 @@
+=== VALIDASI DATASET ===
+baris data: 30
+record terbaca: 30
+header 12 kolom: PASS
+tepat 30 record: PASS
+ID unik dan berurutan LAB-001..LAB-030: PASS
+tipe, rentang, kategori, status, metadata: PASS
+konsistensi status turunan: PASS
+STATUS VALIDASI: PASS

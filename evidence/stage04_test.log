@@ -1,0 +1,101 @@
+== Uji list kosong ==
+PASS  list kosong: empty()==true
+PASS  list kosong: count==0
+PASS  list kosong: head==nullptr
+PASS  list kosong: findById==nullptr
+PASS  list kosong: removeById false
+PASS  list kosong: removeFront false
+PASS  list kosong: removeBack false
+PASS  list kosong: updateById false
+
+== Uji satu node ==
+PASS  insert satu node
+PASS  satu node: count 1, tidak kosong
+PASS  satu node: ditemukan
+PASS  satu node: next==nullptr
+
+== Uji banyak node dan urutan traversal ==
+PASS  insert banyak node di belakang
+PASS  insert satu node di depan
+PASS  banyak node: count==5
+PASS  banyak node: urutan traversal sesuai
+
+== Uji ID duplikat ==
+PASS  duplikat: insertBack ditolak
+PASS  duplikat: insertFront ditolak
+PASS  duplikat: count tidak berubah
+
+== Uji update ==
+PASS  update: node ada
+PASS  update: field tersimpan
+PASS  update: ID tetap
+PASS  update: ubah ID ditolak
+PASS  update: ID tidak ditemukan false
+
+== Uji hapus awal/tengah/akhir ==
+PASS  hapus awal: berhasil
+PASS  hapus awal: head pindah ke B
+PASS  hapus tengah: berhasil
+PASS  hapus tengah: node hilang, count turun
+PASS  hapus tengah: rantai tetap tersambung
+PASS  hapus akhir: berhasil
+PASS  hapus akhir: node hilang
+PASS  hapus node terakhir: berhasil
+PASS  hapus semua: list kosong
+PASS  hapus ID tidak ditemukan: false
+
+== Uji removeFront/removeBack/clear ==
+PASS  removeFront: berhasil
+PASS  removeFront: head menjadi B
+PASS  removeBack: berhasil
+PASS  removeBack: list kosong
+PASS  clear: mengosongkan list
+PASS  insert setelah clear: berhasil
+
+== Demonstrasi pointer/alamat ==
+Rantai alamat node (head menuju nullptr):
+  node[0] ptr=0x5120000016c0 id=LAB-A next=0x512000001840
+  node[1] ptr=0x512000001840 id=LAB-B next=0x5120000019c0
+  node[2] ptr=0x5120000019c0 id=LAB-C next=0
+PASS  pointer: rantai tiga node tersambung
+PASS  pointer: head->next menunjuk node B
+PASS  pointer: ujung rantai nullptr
+PASS  display: menghasilkan output
+
+Contoh display (maks 2 baris data):
+ID	NamaLab	Pemohon	Slot	Waktu	Durasi	Fasilitas	Kapasitas	Prioritas	Status
+LAB-A	Lab Uji	Kelas Uji	4	50.0	2.0	60.0	20	2	VALID
+LAB-B	Lab Uji	Kelas Uji	6	70.0	3.0	80.0	30	3	VALID
+... (1 record lagi)
+
+== Uji load CSV dataset utama ==
+PASS  CSV: file terbuka
+PASS  CSV: header valid
+PASS  CSV: 30 record dimuat
+PASS  CSV: 0 record ditolak
+PASS  CSV: linked list berisi 30 node
+PASS  CSV: 30 record VALID
+PASS  CSV: LAB-001 ditemukan
+PASS  CSV: LAB-030 ditemukan
+PASS  CSV: ID tidak ada -> nullptr
+
+== Uji load CSV gagal/edge case ==
+PASS  CSV: file tidak ada ditangani tanpa crash
+PASS  CSV: header salah ditolak
+PASS  fixture: terbuka & header valid
+PASS  fixture: 4 dimuat, 3 ditolak
+PASS  fixture: klasifikasi VALID/DATA_INCOMPLETE/INVALID
+PASS  fixture: 2 VALID
+PASS  fixture: 1 DATA_INCOMPLETE
+PASS  fixture: 1 INVALID
+PASS  fixture: baris parse gagal tidak dimasukkan
+PASS  fixture: ID duplikat tidak dimasukkan
+PASS  fixture: nomor baris gagal dilaporkan (6,7,8)
+PASS  fixture: LAB-003 DATA_INCOMPLETE, slot 'NA' (bukan 0)
+PASS  fixture: LAB-004 INVALID
+Issue yang dilaporkan loader:
+  baris 6: field kesesuaian_waktu bukan angka sah
+  baris 7: jumlah kolom 5, diharapkan 12
+  baris 8: ID duplikat: LAB-001
+
+RINGKASAN: SEMUA PASS

@@ -1,0 +1,18 @@
+DEPLOY_BLOCKED
+Status URL: NOT VERIFIED
+
+Alasan:
+- Persetujuan eksplisit mahasiswa/kelompok untuk mempublikasikan repository sebagai publik dan menerbitkan demo melalui GitHub Pages belum diberikan pada sesi ini.
+- Commit, push, dan aktivasi GitHub Pages belum dijalankan.
+- URL demo tidak boleh dikarang atau dianggap aktif sebelum deployment benar-benar berhasil dan diuji tanpa login.
+
+Konteks repository (bukan URL demo):
+- Remote: https://github.com/mozza201/uas-plis-lulus
+- Visibilitas remote saat diperiksa: PUBLIC
+- Kandidat folder Pages setelah disetujui: docs/index.html
+- File web lokal: web/index.html dan docs/index.html
+
+Bukti lokal:
+- Uji mesin JavaScript: 13/13 PASS (evidence/stage12_web_parity.log)
+- Uji statis web: 7/7 PASS (evidence/stage12_web_static.log)
+- Uji UI browser: NOT RUN (tidak ada browser terpasang di Codespace ini)

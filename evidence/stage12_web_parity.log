@@ -1,0 +1,15 @@
+[PASS] D1 Dataset web 30 record dan seluruhnya VALID
+[PASS] V1 LAB-001 M1=98.67, M2=99.10, S=98.88, peringkat 1
+[PASS] V2 LAB-020 M1=79.59, M2=79.62, S=79.60, peringkat 2
+[PASS] V3 LAB-003 M1=57.83, M2=68.46, S=63.15, peringkat 9
+[PASS] V4 Tie LAB-028 dan LAB-029 pada M1=45.62, M2=56.59, S=51.11; peringkat 18 dan 19
+[PASS] V5 LAB-002 M1=3.60, M2=14.00, S=8.80, peringkat 30
+[PASS] V6 Cari ID LAB-001 mengembalikan field yang sama dengan C++
+[PASS] V7 Cari nama lab lab robotika tidak peka huruf besar/kecil
+[PASS] V8 Cari ID LAB-999 mengembalikan tidak ditemukan
+[PASS] V9 Record dengan field teks kosong berstatus DATA_INCOMPLETE dan tidak diranking
+[PASS] V10 Record slot_tersedia=13 berstatus INVALID dan tidak diranking
+[PASS] V11 Fixture 30 record seragam menghasilkan semua skor 50
+[PASS] V12 Ranking 30 VALID menurun, LAB-001 teratas, LAB-028 sebelum LAB-029
+
+Ringkasan web parity: 13/13 PASS, 0 FAIL

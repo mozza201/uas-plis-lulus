@@ -1,0 +1,20 @@
+=== VALIDASI DATASET ===
+baris data: 7
+record terbaca: 6
+STATUS VALIDASI: FAIL (16 temuan)
+ - baris 2 nama_lab tidak termasuk 8 profil: 'Lab Uji'
+ - baris 3 nama_lab tidak termasuk 8 profil: 'Lab Uji'
+ - baris 4 nama_lab tidak termasuk 8 profil: 'Lab Uji'
+ - baris 4 berstatus DATA_INCOMPLETE (DATA_INCOMPLETE: slot_tersedia tidak diketahui)
+ - baris 5 nama_lab tidak termasuk 8 profil: 'Lab Uji'
+ - baris 5 berstatus INVALID (INVALID: slot_tersedia di luar rentang)
+ - baris 6 kesesuaian_waktu bukan angka: 'abc'
+ - baris 6 nama_lab tidak termasuk 8 profil: 'Lab Uji'
+ - baris 6 status CSV 'VALID' tidak sama dengan status turunan 'DATA_INCOMPLETE'
+ - baris 6 berstatus DATA_INCOMPLETE (DATA_INCOMPLETE: kesesuaian_waktu tidak diketahui)
+ - baris 7 memiliki 5 kolom; seharusnya 12
+ - baris 8 nama_lab tidak termasuk 8 profil: 'Lab Uji'
+ - jumlah record 6; seharusnya tepat 30
+ - jumlah baris data 7; seharusnya tepat 30
+ - ID duplikat: LAB-001 muncul 2 kali
+ - ID tidak berurutan pada posisi 6: 'LAB-001'; seharusnya 'LAB-006'

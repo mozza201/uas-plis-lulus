@@ -1,0 +1,32 @@
+=== AUDIT FULL-ONLINE / FREE-TIER ===
+Lingkup: dependency, hosting, dan aset eksternal demo.
+
+1. Manifest dependency yang umum
+tidak ada: package.json
+tidak ada: package-lock.json
+tidak ada: yarn.lock
+tidak ada: pnpm-lock.yaml
+tidak ada: requirements.txt
+tidak ada: Pipfile
+tidak ada: poetry.lock
+tidak ada: Cargo.toml
+tidak ada: go.mod
+tidak ada: composer.json
+tidak ada: Gemfile
+tidak ada: node_modules
+
+2. URL eksternal pada aset web yang diterbitkan
+tidak ditemukan URL/aset eksternal pada web/ dan salinan docs/
+
+3. Tinjauan kata kunci layanan berbayar/billing
+Baris yang ditemukan (ditinjau, bukan konfigurasi):
+README.md:212:- Jangan mengaktifkan billing, layanan berbayar, atau hosting pihak ketiga.
+
+4. Perintah yang tidak dijalankan
+tidak ada npm install/pip install/apt install untuk menambah dependency pada tahap 12
+tidak ada aktivasi billing, kartu, atau hosting pihak ketiga
+
+5. Kesimpulan
+Demo web adalah HTML/CSS/JavaScript statis tanpa dependensi eksternal.
+Tidak ada konfigurasi layanan berbayar; kata di README adalah larangan.
+Kuota gratis tetap dapat berubah; jika habis, FULL STOP tanpa pembayaran.

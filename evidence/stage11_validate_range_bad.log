@@ -1,0 +1,6 @@
+=== VALIDASI DATASET ===
+baris data: 30
+record terbaca: 30
+STATUS VALIDASI: FAIL (2 temuan)
+ - baris 2 status CSV 'VALID' tidak sama dengan status turunan 'INVALID'
+ - baris 2 berstatus INVALID (INVALID: slot_tersedia di luar rentang)

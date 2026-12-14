@@ -1,0 +1,78 @@
+== Ordinal prioritas dan konversi M2 ==
+PASS  ordinal: level 0..4 -> 0/25/50/75/100
+PASS  ordinal: level tak dikenal -> sentinel, bukan angka default
+PASS  fasilitas BENEFIT: minimum -> 0
+PASS  fasilitas BENEFIT: maksimum -> 100
+PASS  fasilitas BENEFIT: tengah -> 50
+PASS  fasilitas BENEFIT: batas 25 -> 25
+PASS  fasilitas BENEFIT: max==min -> 50
+PASS  kapasitas BENEFIT: minimum -> 0
+PASS  kapasitas BENEFIT: maksimum -> 100
+PASS  kapasitas BENEFIT: tengah -> 50
+PASS  kapasitas BENEFIT: batas 15 -> 25
+PASS  kapasitas BENEFIT: max==min -> 50
+PASS  urgensi: rentang penuh 0..100 menghasilkan 0/25/50/75/100
+PASS  urgensi: normalisasi subset level 1..3 -> 0/50/100
+PASS  urgensi: max==min -> 50
+PASS  urgensi: level tak dikenal tidak diberi skor default
+
+== Batas min-max M2 hanya dari record VALID ==
+PASS  batas M2: ada data VALID
+PASS  batas fasilitas: 0..100, nilai tidak valid diabaikan
+PASS  batas kapasitas: 8..60 dari record VALID
+PASS  batas urgensi: ordinal 0..100 dari level VALID
+PASS  batas M2: tanpa record VALID -> tidak dihitung
+PASS  batas M2: record tidak valid tidak diberi skor
+
+== Contoh hitung manual M2 ==
+PASS  manual A: fasilitas/kapasitas/prioritas minimum -> M2 0
+PASS  manual B: semua maksimum -> M2 100
+PASS  manual C: semua tengah -> M2 50
+PASS  manual D: skor indikator 25/25/25 (urgensi level 1)
+PASS  manual D: M2 = 0.45*25 + 0.35*25 + 0.20*25 = 25
+PASS  manual E: skor indikator 80/86.6667/75
+PASS  manual E: M2 = 36 + 30.3333 + 15 = 81.3333
+PASS  bobot M2 total 100% (0.45 + 0.35 + 0.20)
+
+== Presisi internal dan rentang nol ==
+PASS  presisi: skor indikator tidak dibulatkan
+PASS  presisi: M2 menyimpan pecahan penuh
+PASS  presisi: M2 bukan hasil pembulatan 2 desimal
+PASS  rentang nol: satu record -> semua min==max
+PASS  rentang nol: max==min -> skor 50 dan M2 50
+
+== Uji dataset 30 record ==
+PASS  dataset: 30 record dimuat, 0 ditolak
+PASS  dataset: 30 record VALID siap dihitung
+PASS  dataset: 30 record dihitung M2
+PASS  dataset: batas fasilitas aktual 0..100
+PASS  dataset: batas kapasitas aktual 8..60
+PASS  dataset: batas ordinal prioritas aktual 0..100
+PASS  dataset: M2 = weighted sum skor indikator untuk semua record
+PASS  dataset: seluruh skor indikator dan M2 berada di 0..100
+PASS  dataset: skor urgensi sesuai ordinal dan normalisasi
+PASS  dataset: semua level prioritas 0..4 hadir
+PASS  dataset: LAB-001 ditemukan
+PASS  LAB-001: skor indikator 98/100/100
+PASS  LAB-001: M2 = 99.1
+PASS  dataset: LAB-002 ditemukan
+PASS  LAB-002: skor indikator 20/0/25
+PASS  LAB-002: M2 = 14
+PASS  dataset: LAB-003 ditemukan
+PASS  LAB-003: skor indikator 100/38.4615/50
+PASS  LAB-003: M2 = 68.4615
+PASS  dataset: batas fasilitas menghasilkan skor 0 dan 100
+PASS  dataset: batas kapasitas menghasilkan skor 0 dan 100
+
+Contoh keluaran M2 (2 desimal):
+  LAB-001 s_fasilitas=98.00 s_kapasitas=100.00 s_prioritas=100.00 M2=99.10
+  LAB-002 s_fasilitas=20.00 s_kapasitas=0.00 s_prioritas=25.00 M2=14.00
+  LAB-003 s_fasilitas=100.00 s_kapasitas=38.46 s_prioritas=50.00 M2=68.46
+
+== Campuran status dan data kosong ==
+PASS  campuran: hanya 1 record VALID dihitung
+PASS  campuran: record VALID dengan rentang nol -> M2 50
+PASS  campuran: DATA_INCOMPLETE/INVALID tidak dihitung
+PASS  kosong: tidak ada data, 0 record dihitung tanpa crash
+
+RINGKASAN: SEMUA PASS

@@ -1,0 +1,23 @@
+== Validasi CSV data/dataset_synthetic.csv ==
+PASS  file ada
+PASS  header 12 kolom sesuai
+PASS  tepat 30 baris data
+PASS  semua baris 12 kolom
+PASS  30 ID unik
+PASS  tidak ada field kosong
+PASS  semua baris data_origin=SYNTHETIC, seed=42, status=VALID
+PASS  semua indikator dalam rentang
+PASS  tidak ada nilai negatif
+PASS  ada grup tie untuk uji tie-break (grup=1)
+PASS  level prioritas 0-4 lengkap
+INFO  jumlah lab berbeda=8
+
+== Statistik ringkas (bukan isi data) ==
+mean slot=5.37 waktu=67.33 durasi=3.65 fasilitas=67.84 kapasitas=29.40 prioritas=2.27
+min-max slot=0..12 waktu=0.0..100.0 durasi=0.5..8.0 fasilitas=0.0..100.0 kapasitas=8..60 prioritas=0..4
+
+== Reproduksibilitas seed 42 ==
+PASS  hash identik saat dijalankan ulang
+sha256=e90dc20c867a718ece9f4d6d8a4169acc6bab3a64ef36e60b42f6bf5bed2320c
+
+HASIL: fail=0

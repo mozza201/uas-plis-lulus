@@ -1,0 +1,5 @@
+=== VALIDASI DATASET ===
+baris data: 0
+record terbaca: 0
+STATUS VALIDASI: FAIL (1 temuan)
+ - header memiliki 4 kolom; seharusnya 12

@@ -1,0 +1,65 @@
+== Stack LIFO manual dan overflow ==
+PASS  stack: awalnya kosong
+PASS  stack: pop kosong ditolak
+PASS  stack: push A lalu B berhasil
+PASS  stack: peek mengembalikan elemen teratas B
+PASS  stack: tampilan riwayat berurutan LIFO
+PASS  stack: pop pertama mengembalikan B
+PASS  stack: pop kedua mengembalikan A
+PASS  stack: pop setelah kosong ditolak
+PASS  stack: penuh tepat pada kapasitas 100
+PASS  stack: push ke-101 ditolak karena overflow
+PASS  stack: clear mengosongkan
+
+== Linked list: insertAt, indexOf, swap ==
+PASS  list: indexOf mengembalikan posisi yang benar
+PASS  list: insertAt posisi 1 berhasil
+PASS  list: insertAt menyisipkan di tengah tanpa merusak urutan
+PASS  list: insertAt menolak ID duplikat
+PASS  list: insertAt menolak posisi di luar batas
+PASS  list: swap menukar kepemilikan tanpa salinan
+
+== Save/load round-trip dataset 30 ==
+PASS  roundtrip: dataset awal 30 record
+PASS  roundtrip: simpan 30 record berhasil
+PASS  roundtrip: header CSV konsisten
+PASS  roundtrip: muat kembali 30 record VALID
+PASS  roundtrip: seluruh field record identik setelah save/load
+
+== Escaping koma dan kutip ==
+PASS  escape: koma dan kutip ditangani sesuai CSV
+PASS  escape: simpan record berhasil
+PASS  escape: muat record hasil escaping berhasil
+PASS  escape: nilai koma/kutip kembali identik
+
+== Load transaksional dan error handling ==
+PASS  load: file tidak ada gagal tanpa mengubah data aktif
+PASS  load: header salah gagal tanpa mengubah data aktif
+PASS  load: file kosong gagal tanpa mengubah data aktif
+PASS  load: baris rusak/invalid ditolak dan data aktif tetap
+PASS  load: ID duplikat ditolak dan data aktif tetap
+PASS  load: satu record INVALID membatalkan seluruh muat
+PASS  load: simpan fixture 2 record
+PASS  load: jumlah bukan 30 ditolak untuk mode utama
+PASS  load: jumlah bebas diterima oleh API umum
+PASS  save: path tidak dapat ditulis dilaporkan gagal
+
+== Aplikasi: undo LIFO dan save/load ==
+PASS  app: selesai dengan kode 0
+PASS  app: riwayat awal kosong
+PASS  app: undo TAMBAH menghapus record baru
+PASS  app: record hasil undo TAMBAH tidak ditemukan
+PASS  app: undo UBAH mengembalikan snapshot lama
+PASS  app: data LAB-002 kembali seperti semula
+PASS  app: undo HAPUS memakai posisi asli
+PASS  app: record hasil undo HAPUS dapat dicari
+PASS  app: simpan CSV 30 record berhasil
+PASS  app: muat mengganti data dan mengosongkan riwayat
+PASS  app: muat ulang memulihkan LAB-001 yang dihapus setelah simpan
+
+== Aplikasi: riwayat menampilkan urutan LIFO ==
+PASS  lifo: aplikasi selesai dengan kode 0
+PASS  lifo: aksi terbaru tampil di atas
+PASS  lifo: jawaban n tidak mengubah data
+
+RINGKASAN: SEMUA PASS

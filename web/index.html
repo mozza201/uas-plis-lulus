@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demo statis pengelolaan penggunaan laboratorium K12 dengan dataset sintetis 30 record.">
+  <title>K12 — Demo Pengelolaan Penggunaan Laboratorium</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Demo statis HTML, CSS, dan JavaScript</p>
+    <h1>K12 — Pengelolaan Penggunaan Laboratorium</h1>
+    <p class="lede">
+      Simulasi input, validasi, pembobotan, pencarian, dan perankingan permohonan
+      penggunaan laboratorium. Data yang ditampilkan adalah data sintetis 30 record.
+      Implementasi utama proyek tetap aplikasi C++17.
+    </p>
+    <div class="badges" aria-label="Ringkasan cakupan demo">
+      <span>30 record sintetis</span>
+      <span>8 profil laboratorium</span>
+      <span>Seed 42</span>
+      <span>Hanya VALID yang diranking</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="ringkasan-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Status data aktif</p>
+          <h2 id="ringkasan-title">Ringkasan</h2>
+        </div>
+        <button type="button" class="button button-secondary" id="resetButton">Muat ulang 30 data</button>
+      </div>
+      <div class="summary-grid" id="summaryCards"></div>
+      <p class="status-message info" id="statusMessage" role="status" aria-live="polite"></p>
+      <p class="hint">
+        Skor dinormalisasi ulang dari record VALID pada data aktif. Jika nilai maksimum
+        sama dengan minimum, indikator tersebut diberi skor 50.
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="data-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Input dan validasi</p>
+          <h2 id="data-title">Data aktif</h2>
+        </div>
+        <p class="hint inline-hint">Record INCOMPLETE/INVALID tetap tampil, tetapi tidak masuk ranking.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Nama lab</th>
+              <th scope="col">Pemohon</th>
+              <th scope="col">Slot</th>
+              <th scope="col">Waktu</th>
+              <th scope="col">Durasi</th>
+              <th scope="col">Fasilitas</th>
+              <th scope="col">Kapasitas</th>
+              <th scope="col">Prioritas</th>
+              <th scope="col">M1</th>
+              <th scope="col">M2</th>
+              <th scope="col">S</th>
+              <th scope="col">Status</th>
+              <th scope="col">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="dataBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="tambah-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Uji validasi</p>
+          <h2 id="tambah-title">Tambah record</h2>
+        </div>
+        <p class="hint inline-hint">Kosongkan field untuk melihat status DATA_INCOMPLETE; isi di luar rentang untuk INVALID.</p>
+      </div>
+      <form class="form-grid" id="addForm" autocomplete="off" novalidate>
+        <label>
+          <span>ID</span>
+          <input name="id" type="text" maxlength="12" placeholder="LAB-031" required>
+        </label>
+        <label>
+          <span>Nama lab</span>
+          <select name="nama_lab" required>
+            <option value="">Pilih laboratorium</option>
+            <option>Lab Komputasi A</option>
+            <option>Lab Komputasi B</option>
+            <option>Lab Jaringan</option>
+            <option>Lab Multimedia</option>
+            <option>Lab Elektronika</option>
+            <option>Lab Robotika</option>
+            <option>Lab Kimia Dasar</option>
+            <option>Lab Fisika Terapan</option>
+          </select>
+        </label>
+        <label>
+          <span>Pemohon</span>
+          <input name="pemohon" type="text" maxlength="80" placeholder="Nama kegiatan fiktif">
+        </label>
+        <label>
+          <span>Slot tersedia (0–12)</span>
+          <input name="slot_tersedia" type="number" min="0" max="12" step="1" placeholder="8">
+        </label>
+        <label>
+          <span>Kesesuaian waktu (0–100)</span>
+          <input name="kesesuaian_waktu" type="number" min="0" max="100" step="0.1" placeholder="75">
+        </label>
+        <label>
+          <span>Durasi (jam, &gt;0–8)</span>
+          <input name="durasi_jam" type="number" min="0.1" max="8" step="0.1" placeholder="2.5">
+        </label>
+        <label>
+          <span>Kesesuaian fasilitas (0–100)</span>
+          <input name="kesesuaian_fasilitas" type="number" min="0" max="100" step="0.1" placeholder="80">
+        </label>
+        <label>
+          <span>Kapasitas orang (0–60)</span>
+          <input name="kapasitas_orang" type="number" min="0" max="60" step="1" placeholder="30">
+        </label>
+        <label>
+          <span>Prioritas (0–4)</span>
+          <input name="prioritas_level" type="number" min="0" max="4" step="1" placeholder="2">
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="button">Tambah dan validasi</button>
+          <button type="button" class="button button-ghost" id="resetForm">Kosongkan form</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="cari-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Pencarian manual</p>
+          <h2 id="cari-title">Cari data</h2>
+        </div>
+      </div>
+      <form class="search-form" id="searchForm">
+        <label>
+          <span>Berdasarkan</span>
+          <select id="searchMode">
+            <option value="id">ID</option>
+            <option value="lab">Nama lab</option>
+          </select>
+        </label>
+        <label class="search-field">
+          <span>Kata kunci</span>
+          <input id="searchInput" type="search" placeholder="LAB-001 atau Lab Robotika">
+        </label>
+        <button type="submit" class="button">Cari</button>
+      </form>
+      <div class="search-result" id="searchResult">
+        <p class="empty">Masukkan ID atau nama lab untuk memulai pencarian.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="ranking-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Hasil pembobotan</p>
+          <h2 id="ranking-title">Skor dan ranking</h2>
+        </div>
+        <p class="hint inline-hint">Urutan memakai Selection Sort manual; skor tampil 2 desimal.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table ranking-table">
+          <thead>
+            <tr>
+              <th scope="col">Peringkat</th>
+              <th scope="col">ID</th>
+              <th scope="col">Nama lab</th>
+              <th scope="col">M1</th>
+              <th scope="col">M2</th>
+              <th scope="col">S</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="rankingBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel notes" aria-labelledby="catatan-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Batas simulasi</p>
+          <h2 id="catatan-title">Catatan</h2>
+        </div>
+      </div>
+      <ul>
+        <li>Dataset bersifat fiktif, reproducible dengan seed 42, dan bukan data nyata.</li>
+        <li>Rumus: M1 = 0,50s_slot + 0,30s_waktu + 0,20s_durasi; M2 = 0,45s_fasilitas + 0,35s_kapasitas + 0,20s_prioritas; S = 0,50M1 + 0,50M2.</li>
+        <li>Normalisasi min–maks hanya memakai record VALID pada data yang sedang aktif.</li>
+        <li>Demo web ini adalah alat bantu presentasi. Aplikasi C++17 dan bukti pengujian di repositori menjadi acuan utama.</li>
+        <li>Skor dan peringkat adalah simulasi UAS, bukan kebijakan resmi, standar keselamatan, atau sertifikasi.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Kelompok K12 — Pengelolaan Penggunaan Laboratorium. Demo statis tanpa layanan berbayar atau API eksternal.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

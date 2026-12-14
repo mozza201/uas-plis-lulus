@@ -1,0 +1,139 @@
+=== VALIDASI DATASET ===
+baris data: 30
+record terbaca: 30
+header 12 kolom: PASS
+tepat 30 record: PASS
+ID unik dan berurutan LAB-001..LAB-030: PASS
+tipe, rentang, kategori, status, metadata: PASS
+konsistensi status turunan: PASS
+STATUS VALIDASI: PASS
+
+=== SKOR ===
+total=30 valid=30 dihitung=30
+formula M1/M2/S dan rentang skor: PASS
+
+=== STATISTIK DESKRIPTIF (30 VALID) ===
+field                     unit         min         max        mean      median          Q1          Q3 outlier
+slot_tersedia             slot      0.0000     12.0000      5.3667      4.5000      3.0000      7.0000       0
+kesesuaian_waktu          skor      0.0000    100.0000     67.3333     69.9000     60.6000     74.6000       4
+durasi_jam                 jam      0.5000      8.0000      3.6467      3.6500      2.2000      4.8000       0
+kesesuaian_fasilitas      skor      0.0000    100.0000     67.8433     77.7500     47.5000     87.7000       0
+kapasitas_orang          orang      8.0000     60.0000     29.4000     24.5000     22.0000     33.0000       5
+prioritas_level          level      0.0000      4.0000      2.2667      2.0000      2.0000      3.0000       2
+M1                        skor      3.6000     98.6667     54.1700     51.7483     43.0867     63.9367       2
+M2                        skor     10.7692     99.1000     56.2667     58.5531     45.4769     66.3965       3
+S                         skor      8.8000     98.8833     55.2183     52.4756     47.9509     64.1766       2
+outlier kesesuaian_waktu (IQR 1,5): LAB-001, LAB-002, LAB-005, LAB-021
+outlier kapasitas_orang (IQR 1,5): LAB-001, LAB-014, LAB-019, LAB-021, LAB-023
+outlier prioritas_level (IQR 1,5): LAB-004, LAB-017
+outlier M1 (IQR 1,5): LAB-001, LAB-002
+outlier M2 (IQR 1,5): LAB-001, LAB-002, LAB-004
+outlier S (IQR 1,5): LAB-001, LAB-002
+
+=== FREKUENSI KATEGORI ===
+frekuensi status: VALID=30
+frekuensi prioritas_level: level 0=2 level 1=5 level 2=11 level 3=7 level 4=5
+frekuensi nama_lab:
+ - Lab Elektronika: 2
+ - Lab Fisika Terapan: 6
+ - Lab Jaringan: 5
+ - Lab Kimia Dasar: 2
+ - Lab Komputasi A: 5
+ - Lab Komputasi B: 3
+ - Lab Multimedia: 3
+ - Lab Robotika: 4
+frekuensi pemohon:
+ - Kelas IF-2A: 2
+ - Kelas SI-1B: 3
+ - Kelompok Studi Sistem Cerdas: 5
+ - Kelompok Tugas Akhir: 3
+ - Pelatihan Git Dasar: 3
+ - Tim Lomba Robotik: 2
+ - Tim Proyek Capstone: 1
+ - Ujian Praktikum Basis Data: 2
+ - Ujian Praktikum Jaringan: 2
+ - Unit Riset Embedded: 5
+ - Workshop IoT: 2
+
+=== KORELASI PEARSON (KARAKTERISTIK SINTETIS) ===
+slot_tersedia vs kesesuaian_waktu         0.6338
+slot_tersedia vs kapasitas_orang          0.9213
+prioritas_level vs kesesuaian_waktu       0.2413
+prioritas_level vs durasi_jam             0.0039
+catatan: nilai ini adalah karakteristik data sintetis, bukan bukti empiris atau kausal.
+
+=== NORMALISASI DAN PEMBAGIAN NOL ===
+M1 slot: min=0 max=12 delta=12
+M1 waktu: min=0.0000 max=100.0000 delta=100.0000
+M1 durasi: min=0.5000 max=8.0000 delta=7.5000
+M2 fasilitas: min=0.0000 max=100.0000 delta=100.0000
+M2 kapasitas: min=8 max=60 delta=52
+M2 prioritas ordinal: min=0 max=100 delta=100
+pembagian nol pada dataset baseline: TIDAK ADA
+uji max==min 30 record seragam: PASS (indikator/M1/M2/S=50, tanpa NaN/div0)
+pemeriksaan unit/rentang:
+ - slot_tersedia (slot) rentang 0..12: PASS
+ - kesesuaian_waktu (skor) rentang 0..100: PASS
+ - durasi_jam (jam) rentang 0.0001..8: PASS
+ - kesesuaian_fasilitas (skor) rentang 0..100: PASS
+ - kapasitas_orang (orang) rentang 0..60: PASS
+ - prioritas_level (level) rentang 0..4: PASS
+status unit/rentang: PASS
+catatan: satuan mentah berbeda; agregasi hanya dilakukan setelah normalisasi 0-100 per indikator.
+
+=== SENSITIVITAS BOBOT (WHAT-IF TERPISAH) ===
+bobot baseline tidak diubah; tabel ini hanya perhitungan ulang di tool.
+
+[Baseline]
+M1=0.50/0.30/0.20 M2=0.45/0.35/0.20 final=0.50/0.50
+top5: 1.LAB-001=98.88 2.LAB-020=79.60 3.LAB-023=76.82 4.LAB-014=76.18 5.LAB-021=72.54
+overlap_top5=5/5 pergeseran_maks=0.0 rho_spearman=1.0000
+posisi kunci: LAB-001:1.0->1.0 LAB-020:2.0->2.0 LAB-003:9.0->9.0 LAB-028:18.5->18.5 LAB-029:18.5->18.5 LAB-002:30.0->30.0
+
+[Final M1 70 / M2 30]
+M1=0.50/0.30/0.20 M2=0.45/0.35/0.20 final=0.70/0.30
+top5: 1.LAB-001=98.80 2.LAB-020=79.60 3.LAB-023=78.67 4.LAB-014=76.37 5.LAB-021=75.54
+overlap_top5=5/5 pergeseran_maks=9.0 rho_spearman=0.9448
+posisi kunci: LAB-001:1.0->1.0 LAB-020:2.0->2.0 LAB-003:9.0->10.0 LAB-028:18.5->18.5 LAB-029:18.5->18.5 LAB-002:30.0->30.0
+
+[Final M1 30 / M2 70]
+M1=0.50/0.30/0.20 M2=0.45/0.35/0.20 final=0.30/0.70
+top5: 1.LAB-001=98.97 2.LAB-020=79.61 3.LAB-014=75.99 4.LAB-023=74.96 5.LAB-026=71.11
+overlap_top5=4/5 pergeseran_maks=6.0 rho_spearman=0.9720
+posisi kunci: LAB-001:1.0->1.0 LAB-020:2.0->2.0 LAB-003:9.0->7.0 LAB-028:18.5->19.5 LAB-029:18.5->19.5 LAB-002:30.0->30.0
+
+[M1 fokus slot 60/25/15]
+M1=0.60/0.25/0.15 M2=0.45/0.35/0.20 final=0.50/0.50
+top5: 1.LAB-001=99.05 2.LAB-020=79.14 3.LAB-023=78.08 4.LAB-014=77.08 5.LAB-021=73.12
+overlap_top5=5/5 pergeseran_maks=2.0 rho_spearman=0.9969
+posisi kunci: LAB-001:1.0->1.0 LAB-020:2.0->2.0 LAB-003:9.0->9.0 LAB-028:18.5->18.5 LAB-029:18.5->18.5 LAB-002:30.0->30.0
+
+[M1 fokus waktu 35/50/15]
+M1=0.35/0.50/0.15 M2=0.45/0.35/0.20 final=0.50/0.50
+top5: 1.LAB-001=99.05 2.LAB-020=80.19 3.LAB-023=77.91 4.LAB-014=77.68 5.LAB-021=74.80
+overlap_top5=5/5 pergeseran_maks=5.0 rho_spearman=0.9831
+posisi kunci: LAB-001:1.0->1.0 LAB-020:2.0->2.0 LAB-003:9.0->9.0 LAB-028:18.5->20.5 LAB-029:18.5->20.5 LAB-002:30.0->30.0
+
+[M1 fokus durasi 35/25/40]
+M1=0.35/0.25/0.40 M2=0.45/0.35/0.20 final=0.50/0.50
+top5: 1.LAB-001=98.22 2.LAB-020=80.43 3.LAB-014=71.99 4.LAB-023=71.95 5.LAB-026=70.30
+overlap_top5=4/5 pergeseran_maks=5.0 rho_spearman=0.9809
+posisi kunci: LAB-001:1.0->1.0 LAB-020:2.0->2.0 LAB-003:9.0->9.0 LAB-028:18.5->17.5 LAB-029:18.5->17.5 LAB-002:30.0->30.0
+
+[M2 fokus fasilitas 60/25/15]
+M1=0.50/0.30/0.20 M2=0.60/0.25/0.15 final=0.50/0.50
+top5: 1.LAB-001=98.73 2.LAB-020=81.83 3.LAB-023=75.10 4.LAB-014=72.13 5.LAB-026=70.93
+overlap_top5=4/5 pergeseran_maks=5.0 rho_spearman=0.9884
+posisi kunci: LAB-001:1.0->1.0 LAB-020:2.0->2.0 LAB-003:9.0->7.0 LAB-028:18.5->17.5 LAB-029:18.5->17.5 LAB-002:30.0->30.0
+
+[M2 fokus kapasitas 30/55/15]
+M1=0.50/0.30/0.20 M2=0.30/0.55/0.15 final=0.50/0.50
+top5: 1.LAB-001=99.03 2.LAB-023=81.04 3.LAB-014=80.23 4.LAB-021=77.55 5.LAB-020=74.78
+overlap_top5=5/5 pergeseran_maks=8.0 rho_spearman=0.9559
+posisi kunci: LAB-001:1.0->1.0 LAB-020:2.0->5.0 LAB-003:9.0->10.0 LAB-028:18.5->17.5 LAB-029:18.5->17.5 LAB-002:30.0->30.0
+
+[M2 fokus prioritas 35/25/40]
+M1=0.50/0.30/0.20 M2=0.35/0.25/0.40 final=0.50/0.50
+top5: 1.LAB-001=98.98 2.LAB-020=82.45 3.LAB-014=78.88 4.LAB-023=73.80 5.LAB-021=73.41
+overlap_top5=5/5 pergeseran_maks=7.0 rho_spearman=0.9693
+posisi kunci: LAB-001:1.0->1.0 LAB-020:2.0->2.0 LAB-003:9.0->9.0 LAB-028:18.5->19.5 LAB-029:18.5->19.5 LAB-002:30.0->30.0

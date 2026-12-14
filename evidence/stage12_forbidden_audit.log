@@ -1,0 +1,20 @@
+=== AUDIT FUNGSI C++ TERLARANG ===
+Lingkup: src/, tools/, tests/*.cpp
+
+tidak ditemukan std::sort/std::find/std::list/std::stack atau include <list>/<stack>
+
+Konfirmasi fungsi manual:
+10:void selectionSort(std::vector<Candidate>& data, PembandingCandidate lebihDulu) {
+54:void selectionSortByScore(std::vector<Candidate>& data) {
+58:void selectionSortByPriority(std::vector<Candidate>& data) {
+62:const Node* linearSearchById(const LinkedList& list, const std::string& id) {
+73:const Node* linearSearchByLab(const LinkedList& list, const std::string& namaLab) {
+9:struct Node {
+11:    Node* next = nullptr;
+17:class LinkedList {
+51:    Node* head_ = nullptr;
+22:class ActionStack {
+37:    Aksi items_[kKapasitas];
+38:    int top_ = -1;
+
+Catatan: istilah .find/.sort pada test JavaScript tidak termasuk larangan C++17.

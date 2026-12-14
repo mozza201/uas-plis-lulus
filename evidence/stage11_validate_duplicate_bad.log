@@ -1,0 +1,6 @@
+=== VALIDASI DATASET ===
+baris data: 30
+record terbaca: 30
+STATUS VALIDASI: FAIL (2 temuan)
+ - ID duplikat: LAB-002 muncul 2 kali
+ - ID tidak berurutan pada posisi 3: 'LAB-002'; seharusnya 'LAB-003'

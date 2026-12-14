@@ -1,0 +1,11 @@
+Audit fungsi terlarang pada tools/validasi_sensitivitas.cpp:
+TIDAK DITEMUKAN
+Konstanta bobot baseline:
+src/m1.h:7:inline constexpr double kBobotM1Slot = 0.50;
+src/m1.h:8:inline constexpr double kBobotM1Waktu = 0.30;
+src/m1.h:9:inline constexpr double kBobotM1Durasi = 0.20;
+src/m2.h:7:inline constexpr double kBobotM2Fasilitas = 0.45;
+src/m2.h:8:inline constexpr double kBobotM2Kapasitas = 0.35;
+src/m2.h:9:inline constexpr double kBobotM2Prioritas = 0.20;
+src/scoring.h:8:inline constexpr double kBobotFinalM1 = 0.50;
+src/scoring.h:9:inline constexpr double kBobotFinalM2 = 0.50;

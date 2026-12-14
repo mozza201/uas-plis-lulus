@@ -1,0 +1,64 @@
+== Selection Sort berdasarkan skor akhir ==
+PASS  sort skor: data kosong aman
+PASS  sort skor: satu elemen tetap
+PASS  sort skor: urutan terbalik menjadi menurun
+PASS  sort skor: seluruh record ikut tertukar
+PASS  sort skor: seri memakai tie-break ID menaik (spesifikasi proyek)
+PASS  sort skor: M1 tidak dipakai sebagai tie-break (spesifikasi proyek)
+
+== Selection Sort berdasarkan prioritas ==
+PASS  sort prioritas: data kosong aman
+PASS  sort prioritas: level menurun, waktu menurun, ID menaik
+
+== Linear Search manual ==
+PASS  linear ID: elemen awal ditemukan
+PASS  linear ID: elemen tengah ditemukan
+PASS  linear ID: elemen akhir ditemukan
+PASS  linear ID: target tidak ditemukan
+PASS  linear lab: pencarian case-insensitive ditemukan
+PASS  linear lab: target tidak ditemukan
+PASS  linear ID: list kosong aman
+PASS  linear lab: list kosong aman
+
+== Ranking prioritas dataset utama ==
+PASS  dataset: 30 record dimuat, 0 ditolak
+PASS  ranking prioritas: 30 record VALID
+PASS  ranking prioritas: hitungan VALID/diabaikan benar
+PASS  ranking prioritas: urutan level/waktu/ID konsisten
+PASS  ranking prioritas: judul keluaran benar
+PASS  ranking prioritas: ID tampil pada keluaran
+
+== Ranking data kosong, satu elemen, dan campuran status ==
+PASS  ranking: data kosong ditangani
+PASS  ranking: satu elemen tetap
+PASS  ranking: hanya 2 VALID, 2 record tidak valid diabaikan
+PASS  ranking: peringkat hanya berisi VALID
+
+== Ranking berdasarkan skor akhir (skor disuntikkan) ==
+PASS  ranking skor: semua record VALID ikut
+PASS  ranking skor: menurun, seri memakai ID menaik
+PASS  ranking skor: judul keluaran benar
+PASS  ranking skor: ID tampil pada keluaran
+
+== Call Stack runtime (fungsi bertingkat + rekursif) ==
+PASS  call stack: jumlah masuk == jumlah keluar
+PASS  call stack: showRankingByPriority tercatat
+PASS  call stack: buildRankingByPriority tercatat
+PASS  call stack: kumpulkanValid tercatat
+PASS  call stack: rekursi kumpulkanNodeRekursif tercatat
+PASS  call stack: kedalaman bertingkat tercatat
+PASS  call stack: rekursi mencapai kedalaman >= 30
+PASS  call stack: alamat frame runtime tercatat
+Cuplikan jejak call stack (10 baris pertama):
+  [masuk ] showRankingByPriority depth=1 frame=0x74a36fb27b20
+  [masuk ] buildRankingByPriority depth=2 frame=0x74a36fb27c30
+  [masuk ] kumpulkanValid depth=3 frame=0x74a36fa39330
+  [masuk ] kumpulkanNodeRekursif depth=4 frame=0x74a36fa393b0
+  [masuk ] kumpulkanNodeRekursif depth=5 frame=0x74a36fa39630
+  [masuk ] kumpulkanNodeRekursif depth=6 frame=0x74a36fa398b0
+  [masuk ] kumpulkanNodeRekursif depth=7 frame=0x74a36fa39b30
+  [masuk ] kumpulkanNodeRekursif depth=8 frame=0x74a36fa39bb0
+  [masuk ] kumpulkanNodeRekursif depth=9 frame=0x74a36fa39e30
+  [masuk ] kumpulkanNodeRekursif depth=10 frame=0x74a36fa39eb0
+
+RINGKASAN: SEMUA PASS

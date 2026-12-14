@@ -1,0 +1,76 @@
+== Konversi indikator M1 ==
+PASS  slot BENEFIT: nilai minimum -> 0
+PASS  slot BENEFIT: nilai maksimum -> 100
+PASS  slot BENEFIT: nilai tengah -> 50
+PASS  slot BENEFIT: batas 3 dari 0..12 -> 25
+PASS  slot BENEFIT: max==min -> 50
+PASS  waktu BENEFIT: nilai minimum -> 0
+PASS  waktu BENEFIT: nilai maksimum -> 100
+PASS  waktu BENEFIT: nilai tengah -> 50
+PASS  waktu BENEFIT: min bukan nol, tengah -> 50
+PASS  waktu BENEFIT: max==min -> 50
+PASS  durasi COST: durasi terpendek -> 100
+PASS  durasi COST: durasi terpanjang -> 0
+PASS  durasi COST: nilai tengah -> 50
+PASS  durasi COST: 6.5 jam dari 0.5..8 -> 20
+PASS  durasi COST: max==min -> 50
+
+== Batas min-max hanya dari record VALID ==
+PASS  batas: ada data VALID
+PASS  batas slot: 0..12, nilai INVALID/INCOMPLETE diabaikan
+PASS  batas waktu: 10..90 dari record VALID
+PASS  batas durasi: 1..8 dari record VALID
+PASS  batas: tanpa record VALID -> tidak dihitung
+PASS  batas: record tidak valid tidak diberi skor
+
+== Contoh hitung manual M1 ==
+PASS  manual A: 0 slot, 0 waktu, durasi terpanjang -> M1 0
+PASS  manual B: 12 slot, 100 waktu, durasi terpendek -> M1 100
+PASS  manual C: semua indikator tengah -> M1 50
+PASS  manual D: skor indikator 25/25/20
+PASS  manual D: M1 = 0.50*25 + 0.30*25 + 0.20*20 = 24
+PASS  bobot M1 total 100% (0.50 + 0.30 + 0.20)
+
+== Presisi internal dan rentang nol ==
+PASS  presisi: skor indikator tidak dibulatkan
+PASS  presisi: M1 menyimpan pecahan penuh
+PASS  presisi: M1 bukan hasil pembulatan 2 desimal
+PASS  rentang nol: satu record -> semua min==max
+PASS  rentang nol: max==min -> skor 50 dan M1 50
+
+== Uji dataset 30 record ==
+PASS  dataset: 30 record dimuat, 0 ditolak
+PASS  dataset: 30 record VALID siap dihitung
+PASS  dataset: 30 record dihitung M1
+PASS  dataset: batas slot aktual 0..12
+PASS  dataset: batas waktu aktual 0..100
+PASS  dataset: batas durasi aktual 0.5..8
+PASS  dataset: M1 = weighted sum skor indikator untuk semua record
+PASS  dataset: seluruh skor indikator dan M1 berada di 0..100
+PASS  dataset: LAB-001 ditemukan
+PASS  LAB-001: slot 12 -> skor 100
+PASS  LAB-001: waktu 100 -> skor 100
+PASS  LAB-001: durasi 1 jam -> skor 93.3333
+PASS  LAB-001: M1 = 98.6667 (presisi penuh)
+PASS  dataset: LAB-002 ditemukan
+PASS  LAB-002: skor indikator 0/12/0
+PASS  LAB-002: M1 = 3.6
+PASS  dataset: LAB-003 ditemukan
+PASS  LAB-003: skor indikator 50/65/66.6667
+PASS  LAB-003: M1 = 57.8333
+PASS  dataset: batas slot menghasilkan skor 0 dan 100
+PASS  dataset: batas waktu menghasilkan skor 0 dan 100
+PASS  dataset: durasi min/max menghasilkan skor 100 dan 0
+
+Contoh keluaran M1 (2 desimal):
+  LAB-001 s_slot=100.00 s_waktu=100.00 s_durasi=93.33 M1=98.67
+  LAB-002 s_slot=0.00 s_waktu=12.00 s_durasi=0.00 M1=3.60
+  LAB-003 s_slot=50.00 s_waktu=65.00 s_durasi=66.67 M1=57.83
+
+== Campuran status dan data kosong ==
+PASS  campuran: hanya 1 record VALID dihitung
+PASS  campuran: record VALID dengan rentang nol -> M1 50
+PASS  campuran: DATA_INCOMPLETE/INVALID tidak dihitung
+PASS  kosong: tidak ada data, 0 record dihitung tanpa crash
+
+RINGKASAN: SEMUA PASS

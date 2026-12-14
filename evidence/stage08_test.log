@@ -1,0 +1,60 @@
+== Integrasi skor M1/M2/S dan ranking dataset 30 ==
+PASS  dataset: 30 record dimuat tanpa penolakan
+PASS  skor: 30 record VALID dihitung
+PASS  skor: batas M1 dan M2 tersedia
+PASS  skor: LAB-001 ditemukan
+PASS  skor: LAB-001 M1=98.6667 dan M2=99.1
+PASS  skor: LAB-001 S = 0.50*M1 + 0.50*M2 = 98.8833
+PASS  skor: LAB-002 S = 8.8
+PASS  skor: LAB-003 S = 63.1474
+PASS  skor: formula final konsisten untuk semua record
+PASS  skor: M1, M2, dan S berada di 0..100
+PASS  skor: hitung ulang idempoten
+PASS  ranking: 30 VALID, tanpa record diabaikan
+PASS  ranking: skor akhir menurun
+PASS  ranking: tie-break ID menaik
+PASS  ranking: LAB-028 sebelum LAB-029 saat skor sama
+
+== Hanya VALID yang mendapat skor final ==
+PASS  campuran: hanya 1 VALID dihitung
+PASS  campuran: satu record VALID -> M1/M2/S = 50
+PASS  campuran: INCOMPLETE/INVALID tidak diberi skor
+PASS  campuran: alasan status tersedia
+PASS  campuran: ranking hanya memuat record VALID
+
+== Menu end-to-end: CRUD, skor, ranking, cari, muat ==
+PASS  menu: selesai dengan kode 0
+PASS  menu: data awal 30 record VALID
+PASS  menu: pencarian ID mengembalikan LAB-001
+PASS  menu: pencarian nama lab mengembalikan LAB-002
+PASS  menu: tambah valid berhasil
+PASS  menu: skor dan ranking menampilkan record baru
+PASS  menu: ubah record berhasil
+PASS  menu: pencarian menampilkan hasil ubah
+PASS  menu: hapus record berhasil
+PASS  menu: cari ID terhapus melaporkan tidak ditemukan
+PASS  menu: pilihan di luar rentang ditangani
+PASS  menu: pilihan nonangka ditangani
+PASS  menu: pilihan string kosong ditangani
+PASS  menu: input numerik nonangka tidak crash
+PASS  menu: field kosong menghasilkan DATA_INCOMPLETE
+PASS  menu: nilai di luar rentang menghasilkan INVALID
+PASS  menu: alasan INCOMPLETE dan INVALID tidak masuk ranking ditampilkan
+PASS  menu: muat file gagal mempertahankan data aktif
+PASS  menu: muat ulang dataset 30 berhasil
+PASS  menu: riwayat kosong setelah muat ulang
+PASS  menu: simpan CSV berhasil
+
+== Penjelasan max==min saat skor dihitung ==
+PASS  max==min: aplikasi selesai aman
+PASS  max==min: catatan batas sama ditampilkan
+PASS  max==min: indikator dan skor akhir bernilai 50.00
+
+== List kosong dan EOF ==
+PASS  kosong: aplikasi selesai aman
+PASS  kosong: menu tampil memberi pesan list kosong
+PASS  kosong: hitung skor dibatalkan
+PASS  kosong: ranking dibatalkan
+PASS  EOF: input berakhir di tengah operasi, keluar tanpa loop
+
+RINGKASAN: SEMUA PASS

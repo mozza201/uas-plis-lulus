@@ -1,0 +1,9 @@
+[PASS] Berkas web utama tersedia dan tidak kosong
+[PASS] Salinan docs identik dengan web
+[PASS] HTML memuat aset lokal dan bukan CDN/API eksternal
+[PASS] Elemen DOM yang dipakai app.js tersedia
+[PASS] Form tambah memuat seluruh field sesuai engine
+[PASS] app.js mengekspos K12Engine dan fungsi demo utama
+[PASS] CSS tidak memuat font atau aset eksternal
+
+Ringkasan web static: 7/7 PASS, 0 FAIL

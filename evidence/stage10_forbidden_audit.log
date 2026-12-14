@@ -1,0 +1,5 @@
+# Audit fungsi terlarang (std::sort/std::find/std::list/std::stack)
+Perintah: grep -rn -E "std::(sort|find|list|stack)\\b" src tests
+HASIL: tidak ada kemunculan (PASS)
+Perintah: grep -rn -E "#include <(list|stack)>" src tests
+HASIL: tidak ada include list/stack (PASS)

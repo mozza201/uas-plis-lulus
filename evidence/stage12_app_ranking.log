@@ -1,0 +1,123 @@
+=== K12 - Pengelolaan Penggunaan Laboratorium ===
+Aplikasi console simulasi UAS; data fiktif.
+Memuat data awal:
+File: data/dataset_synthetic.csv
+Baris data: 30; dimuat: 30; ditolak: 0
+Status dimuat: VALID=30, DATA_INCOMPLETE=0, INVALID=0
+Data aktif diganti: 30 record; riwayat aksi dikosongkan.
+
+=== Menu K12 - data aktif: 30 record ===
+1. Tampilkan data
+2. Tambah data
+3. Ubah data
+4. Hapus data
+5. Cari data (Linear Search)
+6. Hitung skor (M1, M2, S)
+7. Ranking skor akhir
+8. Riwayat/Undo aksi
+9. Simpan CSV
+10. Muat CSV
+0. Keluar
+Pilihan: 
+== Skor M1, M2, dan S ==
+M1 = 0.50*s_slot + 0.30*s_waktu + 0.20*s_durasi
+M2 = 0.45*s_fasilitas + 0.35*s_kapasitas + 0.20*s_prioritas
+S  = 0.50*M1 + 0.50*M2
+Batas M1: slot 0..12, waktu 0.00..100.00, durasi 0.50..8.00
+Batas M2: fasilitas 0.00..100.00, kapasitas 8..60, ordinal prioritas 0..100
+ID	s_slot	s_waktu	s_durasi	M1	s_fasilitas	s_kapasitas	s_prioritas	M2	S	Status
+LAB-001	100.00	100.00	93.33	98.67	98.00	100.00	100.00	99.10	98.88	VALID
+LAB-002	0.00	12.00	0.00	3.60	20.00	0.00	25.00	14.00	8.80	VALID
+LAB-003	50.00	65.00	66.67	57.83	100.00	38.46	50.00	68.46	63.15	VALID
+LAB-004	33.33	48.00	100.00	51.07	0.00	30.77	0.00	10.77	30.92	VALID
+LAB-005	41.67	0.00	20.00	24.83	55.00	30.77	75.00	50.52	37.68	VALID
+LAB-006	25.00	70.00	80.00	49.50	72.00	23.08	25.00	45.48	47.49	VALID
+LAB-007	41.67	69.80	56.00	52.97	60.30	32.69	25.00	43.58	48.28	VALID
+LAB-008	66.67	67.60	49.33	63.48	73.70	57.69	25.00	58.36	60.92	VALID
+LAB-009	50.00	72.90	85.33	63.94	79.90	38.46	75.00	64.42	64.18	VALID
+LAB-010	16.67	52.60	82.67	40.65	94.30	13.46	100.00	67.15	53.90	VALID
+LAB-011	33.33	72.10	70.67	52.43	42.20	13.46	50.00	33.70	43.07	VALID
+LAB-012	50.00	70.30	58.67	57.82	79.70	36.54	50.00	58.65	58.24	VALID
+LAB-013	33.33	74.30	42.67	47.49	84.30	38.46	75.00	66.40	56.94	VALID
+LAB-014	83.33	88.20	42.67	76.66	46.00	100.00	100.00	75.70	76.18	VALID
+LAB-015	25.00	59.60	45.33	39.45	35.70	26.92	50.00	35.49	37.47	VALID
+LAB-016	25.00	60.60	65.33	43.75	94.70	30.77	50.00	63.38	53.57	VALID
+LAB-017	58.33	72.80	69.33	64.87	49.80	51.92	0.00	40.58	52.73	VALID
+LAB-018	8.33	71.00	64.00	38.27	75.80	13.46	50.00	48.82	43.54	VALID
+LAB-019	75.00	83.80	80.00	78.64	47.50	94.23	25.00	59.36	69.00	VALID
+LAB-020	75.00	83.40	85.33	79.59	95.10	48.08	100.00	79.62	79.60	VALID
+LAB-021	83.33	96.80	46.67	80.04	36.40	96.15	75.00	65.03	72.54	VALID
+LAB-022	33.33	69.40	28.00	43.09	79.80	28.85	75.00	61.01	52.05	VALID
+LAB-023	91.67	90.30	42.67	81.46	60.40	100.00	50.00	72.18	76.82	VALID
+LAB-024	25.00	69.00	46.67	42.53	83.10	17.31	75.00	58.45	50.49	VALID
+LAB-025	33.33	61.30	69.33	48.92	87.70	17.31	50.00	55.52	52.22	VALID
+LAB-026	41.67	74.60	77.33	58.68	100.00	32.69	100.00	76.44	67.56	VALID
+LAB-027	58.33	79.80	25.33	58.17	33.20	36.54	50.00	37.73	47.95	VALID
+LAB-028	33.33	58.30	57.33	45.62	81.10	28.85	50.00	56.59	51.11	VALID
+LAB-029	33.33	58.30	57.33	45.62	81.10	28.85	50.00	56.59	51.11	VALID
+LAB-030	16.67	68.20	33.33	35.46	88.50	28.85	75.00	64.92	50.19	VALID
+Total: 30; VALID: 30; dihitung: 30; tidak masuk ranking: 0
+
+=== Menu K12 - data aktif: 30 record ===
+1. Tampilkan data
+2. Tambah data
+3. Ubah data
+4. Hapus data
+5. Cari data (Linear Search)
+6. Hitung skor (M1, M2, S)
+7. Ranking skor akhir
+8. Riwayat/Undo aksi
+9. Simpan CSV
+10. Muat CSV
+0. Keluar
+Pilihan: 
+== Ranking skor akhir (Selection Sort) ==
+Peringkat	ID	NamaLab	M1	M2	S	Status
+1	LAB-001	Lab Komputasi A	98.67	99.10	98.88	VALID
+2	LAB-020	Lab Komputasi B	79.59	79.62	79.60	VALID
+3	LAB-023	Lab Komputasi A	81.46	72.18	76.82	VALID
+4	LAB-014	Lab Komputasi A	76.66	75.70	76.18	VALID
+5	LAB-021	Lab Komputasi A	80.04	65.03	72.54	VALID
+6	LAB-019	Lab Komputasi A	78.64	59.36	69.00	VALID
+7	LAB-026	Lab Jaringan	58.68	76.44	67.56	VALID
+8	LAB-009	Lab Multimedia	63.94	64.42	64.18	VALID
+9	LAB-003	Lab Multimedia	57.83	68.46	63.15	VALID
+10	LAB-008	Lab Komputasi B	63.48	58.36	60.92	VALID
+11	LAB-012	Lab Jaringan	57.82	58.65	58.24	VALID
+12	LAB-013	Lab Kimia Dasar	47.49	66.40	56.94	VALID
+13	LAB-010	Lab Robotika	40.65	67.15	53.90	VALID
+14	LAB-016	Lab Fisika Terapan	43.75	63.38	53.57	VALID
+15	LAB-017	Lab Komputasi B	64.87	40.58	52.73	VALID
+16	LAB-025	Lab Robotika	48.92	55.52	52.22	VALID
+17	LAB-022	Lab Fisika Terapan	43.09	61.01	52.05	VALID
+18	LAB-028	Lab Fisika Terapan	45.62	56.59	51.11	VALID
+19	LAB-029	Lab Fisika Terapan	45.62	56.59	51.11	VALID
+20	LAB-024	Lab Robotika	42.53	58.45	50.49	VALID
+21	LAB-030	Lab Fisika Terapan	35.46	64.92	50.19	VALID
+22	LAB-007	Lab Jaringan	52.97	43.58	48.28	VALID
+23	LAB-027	Lab Multimedia	58.17	37.73	47.95	VALID
+24	LAB-006	Lab Fisika Terapan	49.50	45.48	47.49	VALID
+25	LAB-018	Lab Elektronika	38.27	48.82	43.54	VALID
+26	LAB-011	Lab Elektronika	52.43	33.70	43.07	VALID
+27	LAB-005	Lab Jaringan	24.83	50.52	37.68	VALID
+28	LAB-015	Lab Jaringan	39.45	35.49	37.47	VALID
+29	LAB-004	Lab Kimia Dasar	51.07	10.77	30.92	VALID
+30	LAB-002	Lab Robotika	3.60	14.00	8.80	VALID
+
+Tidak masuk ranking (bukan VALID):
+(tidak ada; seluruh record VALID)
+Total VALID: 30; diabaikan: 0
+
+=== Menu K12 - data aktif: 30 record ===
+1. Tampilkan data
+2. Tambah data
+3. Ubah data
+4. Hapus data
+5. Cari data (Linear Search)
+6. Hitung skor (M1, M2, S)
+7. Ranking skor akhir
+8. Riwayat/Undo aksi
+9. Simpan CSV
+10. Muat CSV
+0. Keluar
+Pilihan: Keluar. Data linked list dibersihkan.
